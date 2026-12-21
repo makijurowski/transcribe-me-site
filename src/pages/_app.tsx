@@ -1,21 +1,24 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import Head from "next/head";
 import "../styles/globals.css";
 import type { AppProps } from "next/app";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
+// Fonts load from a stylesheet link rather than next/font/google. next/font fetches the font CSS at
+// build time, and that call was failing the production build. Same fonts (Geist, Geist Mono), same
+// --font-geist-sans / --font-geist-mono variables (defined in globals.css), no build-time fetch.
 export default function App({ Component, pageProps }: AppProps) {
   return (
-    <main className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-      <Component {...pageProps} />
-    </main>
+    <>
+      <Head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+        />
+      </Head>
+      <main className="antialiased">
+        <Component {...pageProps} />
+      </main>
+    </>
   );
 }
