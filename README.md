@@ -1,8 +1,8 @@
 # 📝 TranscribeMe
 
-**Transform your handwritten notes into digital text instantly!**
+**Your handwriting, typed, in seconds.**
 
-TranscribeMe is a powerful, secure, and AI-driven web application that converts your handwritten notes from images into clean, formatted digital text. Powered by OpenAI's GPT-4.1 vision capabilities, it intelligently reads your handwriting and outputs beautifully formatted Markdown that's ready to use.
+Photograph a page of notes, a recipe card or a letter from your grandmother. TranscribeMe reads the handwriting and gives you clean, formatted text you can search, edit and keep. Most of what people have ever written is still on paper, and paper fades.
 
 ## Who This Is For
 
@@ -186,3 +186,13 @@ We welcome contributions! Here's how to get started:
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Who makes this
+
+**Maki Lisk** (King Maki Lisk) is a software and data engineer who came up through Apprenti at Microsoft and went on to Northwestern Mutual. She is also an author, an artist, a mother of eight, and a write-in candidate for president. She designs and directs everything in this repository.
+
+**Glass Finch Development Studios** is her open-source studio. It builds privacy and safety tools for people who need them and gives them away under the MIT licence.
+
+**Cerebral Magic** is the company she founded in 2026. It is the home of her healing, coaching and creative work: [CerebralMagic.co](https://cerebralmagic.co).
+
+Everything she makes is in one place at [king-maki-lisk.vercel.app](https://king-maki-lisk.vercel.app).
