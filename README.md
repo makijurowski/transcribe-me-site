@@ -5,6 +5,10 @@
 </p>
 
 <p align="center">
+  <a href="https://transcribe-me-site.vercel.app"><strong>Live: transcribe-me-site.vercel.app</strong></a>
+</p>
+
+<p align="center">
   <img alt="Next.js 15" src="https://img.shields.io/badge/Next.js-15-000?style=flat-square">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-5fe3d6?style=flat-square">
   <img alt="Vision model" src="https://img.shields.io/badge/reads-handwriting-a78bfa?style=flat-square">
@@ -14,6 +18,12 @@
 ---
 
 Photograph a page of notes, a recipe card, or a letter from your grandmother. TranscribeMe reads the handwriting and gives you clean, formatted text you can search, edit and keep. Most of what people have ever written is still on paper, and paper fades. This is a small, forkable way to get it into text without a subscription, an account, or a data grab.
+
+## What it does in the browser
+
+- **Upload several images at once** and transcribe the whole batch.
+- **Watch each transcription appear** as it is processed, with Markdown structure (headings, lists) detected for you.
+- **Download the result as a `.txt` file**, one per page, ready to keep.
 
 ## Who this is for
 
