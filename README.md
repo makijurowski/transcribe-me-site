@@ -1,191 +1,93 @@
-# 📝 TranscribeMe
+<h1 align="center">TranscribeMe</h1>
 
-**Your handwriting, typed, in seconds.**
+<p align="center">
+  <strong>Your handwriting, typed, in seconds.</strong>
+</p>
 
-Photograph a page of notes, a recipe card or a letter from your grandmother. TranscribeMe reads the handwriting and gives you clean, formatted text you can search, edit and keep. Most of what people have ever written is still on paper, and paper fades.
+<p align="center">
+  <img alt="Next.js 15" src="https://img.shields.io/badge/Next.js-15-000?style=flat-square">
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-5fe3d6?style=flat-square">
+  <img alt="Vision model" src="https://img.shields.io/badge/reads-handwriting-a78bfa?style=flat-square">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-ffd86b?style=flat-square">
+</p>
 
-## Who This Is For
+---
+
+Photograph a page of notes, a recipe card, or a letter from your grandmother. TranscribeMe reads the handwriting and gives you clean, formatted text you can search, edit and keep. Most of what people have ever written is still on paper, and paper fades. This is a small, forkable way to get it into text without a subscription, an account, or a data grab.
+
+## Who this is for
 
 - **A student** with a notebook full of lecture notes who needs them searchable before the exam.
 - **A person with a disability that makes typing slow or painful,** who thinks best on paper.
 - **Someone holding a relative's handwritten letters or recipes** who wants them kept before the paper fades.
 - **A writer** who drafts by hand and wants clean Markdown at the end.
 
-## Why Contribute
+## Why contribute
 
-- **Handwriting in other languages and scripts** is the biggest gap.
-- **Privacy.** Images are sent to an outside model for reading. An option to run a local model would let people transcribe private pages without them leaving the device.
-- **Accessibility** of the upload and review screens.
+- **Other languages and scripts** are the biggest gap. The model reads English handwriting far better than anything else, and that is a limit worth closing.
+- **Privacy.** Images are sent to an outside model to be read. An option to run a local model would let people transcribe private pages without them ever leaving the device. This is the contribution that would matter most.
+- **Accessibility** of the upload and review screens, for the people most likely to need this in the first place.
 
-## The Bigger Picture
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to start.
 
-Most of what people have ever written is still on paper. Getting it into text without a subscription, an account or a data grab is a small act of preservation, and this repo is a simple, forkable way to do it.
+## The bigger picture
 
-## Why TranscribeMe?
+Most of what people have ever written is still on paper. Getting it into text without handing a company your account and your pages is a small act of preservation. The same pattern, a photograph in and clean text out with nothing kept, is the whole idea.
 
-- **Lightning Fast**: Upload multiple images and get transcriptions in seconds
-- **Smart Recognition**: Advanced AI understands various handwriting styles and layouts
-- **Perfect Formatting**: Automatically detects titles, dates, lists, and structure
-- **Export Ready**: Download transcriptions as text files for immediate use
-- **Privacy Focused**: Your images are processed securely and not stored permanently
-- **Developer Friendly**: Built with modern web technologies and fully tested
+## The family
 
-## Features
+One of a small family of tools from the same studio, all built on the same principle: your data is yours.
 
-- **Bulk Upload Support** - Process multiple images simultaneously
-- **Markdown Formatting** - Smart detection of headings, lists, and structure
-- **Instant Downloads** - Export transcriptions as .txt files
-- **Clean Interface** - Intuitive design that gets out of your way
-- **Real-time Preview** - See your transcriptions as they're processed
-- **Developer Ready** - Full TypeScript support and comprehensive test suite
+| Project | What it does | Why it belongs here |
+| --- | --- | --- |
+| **[King Maki Lisk](https://github.com/makijurowski/KingMakiLisk)** | The hub. One page that links to everything. | The front door. |
+| **[Deception Pass](https://github.com/Glass-Finch/DeceptionPass)** | A local-first vault and know-your-rights cards. | The same instinct taken to its hardest case. |
+| **[Starwoven](https://github.com/Glass-Finch/starwoven-site)** | Five AI oracles answer one question, a sixth weaves them. | The studio's other half, built for reflection. |
 
-## Technology Stack
+## Tech stack
 
-- **Next.js 15.3** - React framework for production
-- **React 19** - Latest React with concurrent features
-- **TypeScript** - Type-safe development
-- **Tailwind CSS** - Utility-first styling
-- **OpenAI GPT-4.1** - Advanced vision AI for text recognition
-- **Formidable** - Robust file upload handling
+- **Next.js 15** (Pages Router) + **React 19** + **TypeScript**
+- **Tailwind CSS** (Geist and Geist Mono, loaded via a stylesheet link)
+- **OpenAI GPT-4.1** vision for the reading
+- **Formidable** for upload handling
+- **Vercel** for deployment
 
-## Prerequisites
-
-Before you begin, ensure you have:
-
-- **Node.js** (v18 or higher)
-- **OpenAI API key** with GPT-4.1 access
-- A modern web browser
-
-## Quick Start
-
-1. **Clone the repository**
+## Quick start
 
 ```bash
-bash
-git clone https://github.com/yourusername/transcribeme.git
-cd transcribeme
-```
-
-2. **Install dependencies:**
-
-```bash
+git clone https://github.com/makijurowski/transcribe-me-site.git
+cd transcribe-me-site
 npm install
-```
-
-3. **Set up environment variables**
-
-Create a `.env.local` file in the root directory:
-
-```bash
-OPENAI_API_KEY=your_api_key_here
-```
-
-4. **Start the development server**
-
-```bash
+echo "OPENAI_API_KEY=your_key_here" > .env.local
 npm run dev
 ```
 
-5. **Open your browser**
+Then open [http://localhost:3000](http://localhost:3000). You need Node 22 or newer and an OpenAI key with GPT-4.1 vision access.
 
-Navigate to [http://localhost:3000](http://localhost:3000) and start transcribing!
+### Configuration
+
+| Variable | Description | Required |
+| --- | --- | --- |
+| `OPENAI_API_KEY` | OpenAI key with GPT-4.1 vision access | yes |
+
+The transcription API reads JPG, PNG and WebP, up to the file size your host allows, at 2000 max tokens per read.
 
 ## Testing
 
-TranscribeMe comes with a comprehensive test suite to ensure reliability and quality.
-
-### Running Tests
-
-Run all tests:
-
 ```bash
-npm test
+npm test                     # full suite
+npm run test:watch           # watch mode
+npm run test:coverage        # coverage report
+npm test src/pages/api/      # API tests only
 ```
 
-Run tests in watch mode during development:
+## House docs
 
-```bash
-npm run test:watch
-```
+[CONTRIBUTING.md](CONTRIBUTING.md) for how to help, [CODE-STYLE.md](CODE-STYLE.md) for conventions, [BRAND-KIT.md](BRAND-KIT.md) for the look, and [STYLE-GUIDE.md](STYLE-GUIDE.md) for how the words are allowed to sound.
 
-Run tests with coverage report:
+## Licence
 
-```bash
-npm run test:coverage
-```
-
-Run only API tests:
-
-```bash
-npm test src/pages/api/
-```
-
-Run only component tests:
-
-```bash
-npm test src/pages/tests/
-```
-
-## Configuration
-
-### Environment Variables
-
-| Variable | Description | Required |
-|----------|-------------|----------|
-| `OPENAI_API_KEY` | Your OpenAI API key with GPT-4.1 access | ✅ |
-
-### API Configuration
-
-The transcription API uses:
-
-- **Model**: GPT-4.1 vision
-- **Max Tokens**: 2000
-- **File Types**: JPG, PNG, WebP
-- **Max File Size**: Determined by your hosting platform
-
-## Contributing
-
-We welcome contributions! Here's how to get started:
-
-1. **Fork the repository**
-2. **Create your feature branch**
-
-   ```bash
-   git checkout -b feature/amazing-feature
-   ```
-
-3. **Write tests** for your changes
-4. **Run the test suite**
-
-   ```bash
-   npm test
-   ```
-
-5. **Commit your changes**
-
-   ```bash
-   git commit -m 'Add amazing feature'
-   ```
-
-6. **Push to your branch**
-
-   ```bash
-   git push origin feature/amazing-feature
-   ```
-
-7. **Open a Pull Request**
-
-### Development Guidelines
-
-- Write TypeScript for type safety
-- Add tests for new functionality
-- Follow existing code style
-- Update documentation for new features
-- Ensure tests pass before submitting PRs
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+**MIT.** See [LICENSE](LICENSE).
 
 ## Who makes this
 
