@@ -4,6 +4,23 @@
 
 TranscribeMe is a powerful, secure, and AI-driven web application that converts your handwritten notes from images into clean, formatted digital text. Powered by OpenAI's GPT-4.1 vision capabilities, it intelligently reads your handwriting and outputs beautifully formatted Markdown that's ready to use.
 
+## Who This Is For
+
+- **A student** with a notebook full of lecture notes who needs them searchable before the exam.
+- **A person with a disability that makes typing slow or painful,** who thinks best on paper.
+- **Someone holding a relative's handwritten letters or recipes** who wants them kept before the paper fades.
+- **A writer** who drafts by hand and wants clean Markdown at the end.
+
+## Why Contribute
+
+- **Handwriting in other languages and scripts** is the biggest gap.
+- **Privacy.** Images are sent to an outside model for reading. An option to run a local model would let people transcribe private pages without them leaving the device.
+- **Accessibility** of the upload and review screens.
+
+## The Bigger Picture
+
+Most of what people have ever written is still on paper. Getting it into text without a subscription, an account or a data grab is a small act of preservation, and this repo is a simple, forkable way to do it.
+
 ## Why TranscribeMe?
 
 - **Lightning Fast**: Upload multiple images and get transcriptions in seconds
