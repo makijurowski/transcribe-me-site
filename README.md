@@ -70,9 +70,7 @@ Then open [http://localhost:3000](http://localhost:3000). You need Node 22 or ne
 
 ### Configuration
 
-| Variable | Description | Required |
-| --- | --- | --- |
-| `OPENAI_API_KEY` | OpenAI key with GPT-4.1 vision access | yes |
+- **`OPENAI_API_KEY`**: Description: OpenAI key with GPT-4.1 vision access · Required: yes
 
 The transcription API reads JPG, PNG and WebP, up to the file size your host allows, at 2000 max tokens per read.
 
